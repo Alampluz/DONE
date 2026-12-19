@@ -2,6 +2,5 @@
 app/
 # local test scratch
 node_modules/
-# Vercel build output (only the built pages are published, never the source)
+# Cloudflare Pages build output (only the built pages are published, never the source)
 public/
-.vercel/
