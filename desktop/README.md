@@ -1,6 +1,6 @@
 # DONE for Windows
 
-A small desktop shell around the hosted DONE app (https://crea-done.vercel.app/).
+A small desktop shell around the hosted DONE app (https://getitdone-app.vercel.app/).
 The app still deploys through the existing CI; this folder only builds the Windows
 installer.
 
