@@ -1,0 +1,74 @@
+name: Deploy to Vercel
+
+# Publishes the built app to Vercel with the Vercel CLI after a build has passed its tests.
+#
+# Why the CLI and not Vercel's Git integration: on a Vercel Hobby account a PRIVATE repository
+# only deploys commits authored by the Vercel account owner. DONE's commits come from other
+# authors and from github-actions[bot] (the build commits), so Git deployments would be blocked.
+# A CLI upload is not tied to a commit author, and it only ever sends public/ (the built pages).
+#
+# Runs after "Build, test, deploy" (main) or "Staging build" (staging) succeeds, so a failing
+# suite never reaches Vercel. Needs one repository secret: VERCEL_TOKEN (a Vercel access token
+# for the niramolnk's projects team). Without it the job skips with a notice.
+on:
+  workflow_run:
+    workflows: ["Build, test, deploy", "Staging build"]
+    types: [completed]
+    branches: [main, staging]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-deploy
+  cancel-in-progress: false
+
+env:
+  VERCEL_SCOPE: niramolnks-projects
+  VERCEL_PROJECT: done
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    permissions:
+      contents: read
+    steps:
+      - name: Check the Vercel token is set
+        id: tok
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::notice title=Vercel deploy skipped::Add a repository secret named VERCEL_TOKEN to publish to Vercel."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Both builds publish into main (index.html and staging/index.html), so deploy main's tip.
+      - uses: actions/checkout@v4
+        if: steps.tok.outputs.skip != '1'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: steps.tok.outputs.skip != '1'
+        with:
+          node-version: '20'
+
+      - name: Assemble public/ (built pages only)
+        if: steps.tok.outputs.skip != '1'
+        run: bash tools/vercel_public.sh
+
+      - name: Deploy to production
+        if: steps.tok.outputs.skip != '1'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TELEMETRY_DISABLED: '1'
+        run: |
+          url=$(npx --yes vercel@68.0.0 deploy public --prod --yes \
+                  --project "$VERCEL_PROJECT" --create-if-missing \
+                  --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN")
+          echo "Deployed: $url"
+          {
+            echo "### Deployed to Vercel"
+            echo "Deployment: $url"
+            echo "Built from main @ $(git rev-parse --short HEAD)"
+          } >> "$GITHUB_STEP_SUMMARY"

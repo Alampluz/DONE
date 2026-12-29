@@ -2,6 +2,6 @@
 app/
 # local test scratch
 node_modules/
-# Vercel build output (only the built pages are published, never the source)
+# Vercel upload folder, assembled by tools/vercel_public.sh (built pages only)
 public/
 .vercel/
