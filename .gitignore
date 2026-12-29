@@ -5,3 +5,4 @@ node_modules/
 # Vercel upload folder, assembled by tools/vercel_public.sh (built pages only)
 public/
 .vercel/
+desktop-dist/

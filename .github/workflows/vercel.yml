@@ -12,9 +12,8 @@ name: Deploy to Vercel
 # for the niramolnk's projects team). Without it the job skips with a notice.
 on:
   workflow_run:
-    workflows: ["Build, test, deploy", "Staging build"]
+    workflows: ["Build, test, deploy", "Staging build", "Desktop release (Windows)"]
     types: [completed]
-    branches: [main, staging]
   workflow_dispatch:
 
 concurrency:
@@ -28,7 +27,12 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # Builds of main/staging, and desktop releases (which run on a tag, not a branch).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       (contains(fromJSON('["main","staging"]'), github.event.workflow_run.head_branch) ||
+        github.event.workflow_run.name == 'Desktop release (Windows)'))
     permissions:
       contents: read
     steps:
@@ -52,6 +56,18 @@ jobs:
         if: steps.tok.outputs.skip != '1'
         with:
           node-version: '20'
+
+      # The Windows app updates from <site>/desktop/: copy the newest release's files there.
+      # The repository is private, so its Releases page needs a token the installed apps don't have.
+      - name: Fetch the latest desktop release
+        if: steps.tok.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p desktop-dist
+          gh release download --repo "$GITHUB_REPOSITORY" --dir desktop-dist \
+            --pattern 'latest.yml' --pattern 'DONE-Setup-*.exe' --pattern 'DONE-Setup-*.blockmap' \
+            || echo "::warning::No desktop release found - deploying without the Windows app files"
 
       - name: Assemble public/ (built pages only)
         if: steps.tok.outputs.skip != '1'

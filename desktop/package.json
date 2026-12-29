@@ -53,6 +53,10 @@
     },
     "publish": [
       {
+        "provider": "generic",
+        "url": "https://getitdone-app.vercel.app/desktop"
+      },
+      {
         "provider": "github",
         "owner": "Alampluz",
         "repo": "DONE",

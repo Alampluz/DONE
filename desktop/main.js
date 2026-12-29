@@ -2,7 +2,7 @@
 /**
  * DONE for Windows - a thin desktop shell around the hosted app.
  *
- * The app itself (index.html, built by CI from src/) keeps being served from GitHub Pages and
+ * The app itself (index.html, built by CI from src/) is served from Vercel (getitdone-app.vercel.app) and
  * talks to Supabase exactly as it does in a browser. Shipping a change to DONE therefore updates
  * every desktop install on its next launch - no new installer is needed. This shell only changes
  * when the window, the installer or the auto-updater needs to change.
@@ -167,6 +167,8 @@ function setupAutoUpdate() {
     const { autoUpdater } = require('electron-updater');
     autoUpdater.autoDownload = true;
     autoUpdater.autoInstallOnAppQuit = true; // new shell version installs when the user next quits
+    // Updates come from APP_URL/desktop/ (the first "publish" entry in package.json), not GitHub
+    // Releases: the repository is private, and a private repo's releases need a token to read.
     autoUpdater.on('error', () => { /* offline or rate-limited: try again next launch */ });
     autoUpdater.checkForUpdates().catch(() => {});
     setInterval(() => autoUpdater.checkForUpdates().catch(() => {}), 6 * 60 * 60 * 1000);
