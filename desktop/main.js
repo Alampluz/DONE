@@ -11,7 +11,7 @@ const { app, BrowserWindow, Menu, shell, session, screen } = require('electron')
 const path = require('path');
 const fs = require('fs');
 
-const APP_URL = 'https://alampluz.github.io/DONE/'; // path is case-sensitive on GitHub Pages
+const APP_URL = 'https://crea-done.vercel.app/'; // hosted on Vercel (was alampluz.github.io/DONE/ on GitHub Pages)
 const APP_ORIGIN = new URL(APP_URL).origin;
 
 // One window per user. A second launch just focuses the first.
