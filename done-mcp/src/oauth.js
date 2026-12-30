@@ -93,7 +93,7 @@ export function makeOAuth(opts) {
     issuer, authorization_endpoint: `${issuer}/authorize`, token_endpoint: `${issuer}/token`, registration_endpoint: `${issuer}/register`,
     response_types_supported: ["code"], grant_types_supported: ["authorization_code", "refresh_token"],
     code_challenge_methods_supported: ["S256"], token_endpoint_auth_methods_supported: ["none"],
-    scopes_supported: ["done"], service_documentation: "https://getitdone-app.vercel.app/",
+    scopes_supported: ["done"], service_documentation: "https://getit-done.vercel.app/",
   };
   const resourceMetadata = { resource: `${issuer}/mcp`, authorization_servers: [issuer], scopes_supported: ["done"], bearer_methods_supported: ["header"] };
 

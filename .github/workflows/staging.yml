@@ -3,7 +3,7 @@ name: Staging build
 # The `staging` branch is a preview of what will go to main. Every push to it builds
 # src/ and runs the full suite exactly like ci.yml, then publishes the bundle to
 # staging/index.html ON MAIN, which GitHub Pages serves at
-#   https://getitdone-app.vercel.app/staging
+#   https://getit-done.vercel.app/staging
 # It talks to the same Supabase project as production — it is a UI preview, not a data
 # sandbox. The main workflow ignores this bot commit (path filter + actor guard), so
 # publishing a staging build never redeploys production.
@@ -70,7 +70,7 @@ jobs:
             git add staging/index.html
             git commit -m "Staging: build from ${GITHUB_SHA::7}"
             if git push origin HEAD:main; then
-              echo "published - open https://getitdone-app.vercel.app/staging?v=${GITHUB_SHA::7}"
+              echo "published - open https://getit-done.vercel.app/staging?v=${GITHUB_SHA::7}"
               exit 0
             fi
             echo "push rejected (attempt $attempt) - main moved, retrying"

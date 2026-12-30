@@ -1,6 +1,6 @@
 # DONE for Windows
 
-A small desktop shell around the hosted DONE app (https://getitdone-app.vercel.app/).
+A small desktop shell around the hosted DONE app (https://getit-done.vercel.app/).
 The app still deploys through the existing CI; this folder only builds the Windows
 installer.
 
@@ -9,7 +9,7 @@ installer.
 - Always loads the latest DONE on launch. Shipping a change to `src/` updates every install; no new installer.
 - Offline page with a retry when DONE can't be reached.
 - Links to other sites open in the default browser; DONE stays inside the app.
-- The shell itself auto-updates from https://getitdone-app.vercel.app/desktop/ (copied there from the GitHub Release by
+- The shell itself auto-updates from https://getit-done.vercel.app/desktop/ (copied there from the GitHub Release by
   `.github/workflows/vercel.yml`) and installs the update when the user next quits.
 - Per-user install: no admin rights, no IT ticket for a normal install.
 
@@ -19,7 +19,7 @@ installer.
 2. In GitHub Desktop: commit, **Push origin**.
 3. Create a tag `desktop-v1.0.0` (GitHub web: Releases > Draft a new release > new tag, publish; or `git tag desktop-v1.0.0 && git push origin desktop-v1.0.0`).
 4. Actions builds on Windows (~4 min) and attaches `DONE-Setup-1.0.0.exe` to the release.
-5. Staff download the installer from https://getitdone-app.vercel.app/desktop/DONE-Setup.exe and double-click.
+5. Staff download the installer from https://getit-done.vercel.app/desktop/DONE-Setup.exe and double-click.
 
 Next version: bump the tag (`desktop-v1.0.1`). The tag sets the version; no file edit needed.
 

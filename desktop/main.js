@@ -2,7 +2,7 @@
 /**
  * DONE for Windows - a thin desktop shell around the hosted app.
  *
- * The app itself (index.html, built by CI from src/) is served from Vercel (getitdone-app.vercel.app) and
+ * The app itself (index.html, built by CI from src/) is served from Vercel (getit-done.vercel.app) and
  * talks to Supabase exactly as it does in a browser. Shipping a change to DONE therefore updates
  * every desktop install on its next launch - no new installer is needed. This shell only changes
  * when the window, the installer or the auto-updater needs to change.
@@ -11,7 +11,7 @@ const { app, BrowserWindow, Menu, shell, session, screen } = require('electron')
 const path = require('path');
 const fs = require('fs');
 
-const APP_URL = 'https://getitdone-app.vercel.app/'; // hosted on Vercel (was alampluz.github.io/DONE/ on GitHub Pages)
+const APP_URL = 'https://getit-done.vercel.app/'; // hosted on Vercel; getitdone-app.vercel.app (1.0.1) and alampluz.github.io/DONE/ (1.0.0) were earlier addresses
 const APP_ORIGIN = new URL(APP_URL).origin;
 
 // One window per user. A second launch just focuses the first.

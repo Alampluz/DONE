@@ -54,7 +54,7 @@
     "publish": [
       {
         "provider": "generic",
-        "url": "https://getitdone-app.vercel.app/desktop"
+        "url": "https://getit-done.vercel.app/desktop"
       },
       {
         "provider": "github",

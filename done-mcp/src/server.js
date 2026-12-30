@@ -36,7 +36,7 @@ const wrap = (fn) => async (args) => { try { return ok(await fn(args)); } catch 
  * registered from its scopes, and status choices exclude deny_statuses.
  */
 export function buildServer(client, me, { publicUrl } = {}) {
-  const info = { name: "done", title: "DONE", version: "1.1.0", websiteUrl: "https://getitdone-app.vercel.app/" };
+  const info = { name: "done", title: "DONE", version: "1.1.0", websiteUrl: "https://getit-done.vercel.app/" };
   if (publicUrl) info.icons = [{ src: `${publicUrl.replace(/\/+$/, "")}/icon.png`, mimeType: "image/png", sizes: ["512x512"] }];
   const server = new McpServer(info, {
     instructions:
